@@ -5,4 +5,4 @@ case "$1" in
 critical) message="Battery critical. Connect power within 30 seconds to prevent shutdown." ;;
 *) exit 2 ;;
 esac
-exec /usr/bin/xmessage -center -timeout 30 -title "PocketCHIP battery" -buttons Dismiss -default Dismiss "$message"
+exec xmessage -center -timeout 30 -title "PocketCHIP battery" -buttons Dismiss:0 -default Dismiss "$message"
