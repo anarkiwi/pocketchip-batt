@@ -22,7 +22,7 @@ check() {
 }
 
 reset() {
-  rm -rf "$T/sys" "$T/out"
+  rm -rf "${T:?}/sys" "$T/out"
   mkdir -p "$BAT" "$T/out"
 }
 
@@ -67,7 +67,7 @@ for v in '' abc 0 -4000000 99999999999999999999; do
 done
 : >"$BAT/voltage_now"
 once "empty voltage file" 3700 0
-rm -rf "$T/sys"
+rm -rf "${T:?}/sys"
 once "missing supply" 3700 0
 
 rm -rf "$T/out"

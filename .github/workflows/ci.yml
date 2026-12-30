@@ -15,11 +15,11 @@ jobs:
     steps:
       - run: >-
           apt-get update && apt-get install -y --no-install-recommends
-          build-essential clang-format debhelper python3-minimal shellcheck
+          build-essential gcovr clang-format debhelper python3-minimal shellcheck
         working-directory: /
       - uses: actions/checkout@v4
-      - run: shellcheck test/run-tests.sh debian/*.preinst debian/*.postinst debian/*.prerm debian/*.postrm
-      - run: clang-format --style=LLVM --dry-run --Werror src/*.c
+      - run: shellcheck test/*.sh sbin/* debian/*.preinst debian/*.postinst debian/*.prerm debian/*.postrm
+      - run: clang-format --style=LLVM --dry-run --Werror src/*.c src/*.h test/*.c
       - run: make coverage
       - run: make clean && dpkg-buildpackage -us -uc -b
       - run: dpkg-deb -c ../pocketchip-batt_*.deb

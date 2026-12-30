@@ -1,3 +1,12 @@
+pocketchip-batt (0.6) trixie; urgency=medium
+
+  * Evaluate battery warnings in the sampling daemon and retire shell timers.
+  * Display low battery messages with xmessage as chip. Request poweroff after
+    30 seconds of consecutive critical readings from a discharging battery.
+  * Use 64-bit monotonic deadlines on armhf.
+
+ -- Josh Bailey <josh@vandervecken.com>  Wed, 30 Dec 2026 06:07:12 +0000
+
 pocketchip-batt (0.5) trixie; urgency=medium
 
   * Replace the 2 s bash/i2cget/bc oneshot timer with a long-running C

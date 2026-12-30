@@ -8,3 +8,4 @@ debian/files
 debian/pocketchip-batt/
 debian/*.substvars
 debian/*.debhelper*
+/test-alerts

@@ -1,9 +1,0 @@
-[Unit]
-Description=poll battery for 00% shutdown
-
-[Timer]
-OnBootSec=30sec
-OnUnitActiveSec=30sec
-
-[Install]
-WantedBy=timers.target

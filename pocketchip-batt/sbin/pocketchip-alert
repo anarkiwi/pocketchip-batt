@@ -1,0 +1,8 @@
+#!/bin/sh
+case "$1" in
+15) message="Battery low. Please connect power." ;;
+5) message="Battery very low. Connect power now." ;;
+critical) message="Battery critical. Connect power within 30 seconds to prevent shutdown." ;;
+*) exit 2 ;;
+esac
+exec /usr/bin/xmessage -center -timeout 30 -title "PocketCHIP battery" -buttons Dismiss -default Dismiss "$message"

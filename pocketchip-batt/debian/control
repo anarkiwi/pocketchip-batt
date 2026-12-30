@@ -9,8 +9,8 @@ Homepage: https://github.com/anarkiwi/pocketchip-batt
 
 Package: pocketchip-batt
 Architecture: any
-Depends: init-system-helpers, ${misc:Depends}, ${shlibs:Depends}
+Depends: init-system-helpers, systemd, x11-utils, ${misc:Depends}, ${shlibs:Depends}
 Description: PocketCHIP battery monitor service
  Publishes the AXP209 battery voltage (averaged, in mV) and charging state
  from the kernel power_supply class to /run/pocketchip-batt for pocket-home
- and the low battery warning and shutdown timers.
+ and the low battery warning and shutdown policy.
