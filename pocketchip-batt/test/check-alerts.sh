@@ -26,3 +26,23 @@ check 3299000 'Not charging' 1 ''
 check 3299000 Discharging 0 ''
 check 3299000 Unknown 1 ''
 check invalid Discharging 1 ''
+
+cat >"$tmp/xmessage" <<'STUB'
+#!/bin/sh
+set -eu
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -buttons) button=$2 ;;
+        -default) default=$2 ;;
+    esac
+    shift
+done
+test "$button" = "$default:0"
+STUB
+chmod +x "$tmp/xmessage"
+export PATH="$tmp:$PATH"
+for warning in 15 5 critical; do
+    sbin/pocketchip-alert "$warning"
+    echo "ok   dismiss $warning"
+done
+if sbin/pocketchip-alert invalid; then exit 1; fi
