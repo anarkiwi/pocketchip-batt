@@ -1,0 +1,12 @@
+[Unit]
+Description=PocketCHIP battery warning (%i)
+
+[Service]
+Type=oneshot
+User=chip
+Environment=DISPLAY=:0
+ExecStart=/usr/sbin/pocketchip-alert %i
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX

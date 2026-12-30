@@ -4,14 +4,14 @@ ConditionFileIsExecutable=/usr/sbin/pocketchip-batt
 
 [Service]
 Type=simple
-ExecStart=/usr/sbin/pocketchip-batt
+ExecStart=/usr/sbin/pocketchip-batt --monitor
 Restart=on-failure
 CapabilityBoundingSet=
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-RestrictAddressFamilies=AF_NETLINK
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
 RuntimeDirectory=pocketchip-batt
 RuntimeDirectoryPreserve=restart
 
